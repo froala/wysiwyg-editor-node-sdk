@@ -29,6 +29,16 @@ Image resizing uses [sharp](https://sharp.pixelplumbing.com), which installs pre
 var FroalaEditor = require('path/to/lib/froalaEditor.js');
 ```
 
+## Image resizing
+
+The `resize` upload option still takes `[width, height, flag]`, but since resizing moved from ImageMagick to sharp, a few things changed:
+
+- The `!`, `^`, `>` and `<` flags work as before. `%` and `@` aren't supported anymore and return "Unsupported resize option".
+- Decimal sizes are rounded to whole pixels.
+- If an image can't be resized, `upload` returns an error and saves nothing. Before, a server without ImageMagick could save an empty file and report success.
+- Photos are turned upright from their EXIF orientation before they're resized.
+- sharp reads JPEG, PNG, WebP, GIF (animated GIFs keep their frames), AVIF and TIFF. SVG files are never resized.
+
 ## Documentation
 
  * [Official documentation](https://www.froala.com/wysiwyg-editor/docs/sdks/nodejs)

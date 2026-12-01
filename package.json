@@ -4,8 +4,12 @@
   "author": "Froala Labs",
   "description": "Node.js SDK for Froala Editor",
   "main": "lib/froalaEditor.js",
+  "engines": {
+    "node": ">=20.9.0"
+  },
   "scripts": {
-    "start": "node ./examples/server.js"
+    "start": "node ./examples/server.js",
+    "test": "node --test"
   },
   "repository": {
     "type": "git",
