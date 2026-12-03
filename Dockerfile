@@ -1,4 +1,4 @@
-FROM node:14.17.3
+FROM node:22-bookworm
 
 LABEL maintainer="froala_git_travis_bot@idera.com"
 
@@ -14,7 +14,7 @@ COPY . .
 
 RUN wget --no-check-certificate --user ${NexusUser}  --password ${NexusPassword} https://nexus.tools.froala-infra.com/repository/Froala-npm/${PackageName}/-/${PackageName}-${PackageVersion}.tgz
 
-RUN npm install -f
+RUN npm install
 RUN npm install -g bower
 RUN bower install --allow-root
 WORKDIR /app/examples
