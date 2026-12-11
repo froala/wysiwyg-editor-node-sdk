@@ -7,7 +7,9 @@
 Easing the [Froala WYSIWYG HTML Editor](https://github.com/froala/wysiwyg-editor) server side integration in Node.JS projects.
 
 ## Prerequisite
-1. ImageMagick must be installed.
+1. Node.js 20.9 or later.
+
+Image resizing uses [sharp](https://sharp.pixelplumbing.com), which installs prebuilt binaries, so ImageMagick and GraphicsMagick aren't needed.
 
 ## Installation
 
@@ -26,6 +28,16 @@ Easing the [Froala WYSIWYG HTML Editor](https://github.com/froala/wysiwyg-editor
 ```javascript
 var FroalaEditor = require('path/to/lib/froalaEditor.js');
 ```
+
+## Image resizing
+
+The `resize` upload option still takes `[width, height, flag]`, but since resizing moved from ImageMagick to sharp, a few things changed:
+
+- The `!`, `^`, `>` and `<` flags work as before. `%` and `@` aren't supported anymore and return "Unsupported resize option".
+- Decimal sizes are rounded to whole pixels.
+- If an image can't be resized, `upload` returns an error and saves nothing. Before, a server without ImageMagick could save an empty file and report success.
+- Photos are turned upright from their EXIF orientation before they're resized.
+- sharp reads JPEG, PNG, WebP, GIF (animated GIFs keep their frames), AVIF and TIFF. SVG files are never resized.
 
 ## Documentation
 
